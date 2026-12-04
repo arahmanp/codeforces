@@ -1,45 +1,60 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-typedef pair<int, int> ii;
-typedef vector<ii> vii;
+int f(string s) {
+    int n_range = 1;
+
+    int len = s.size();
+    for(int i = 0; i < len - 1; i++) {
+        if(s[i] != s[i + 1]) {
+            n_range++;
+        }
+    }
+
+    return n_range;
+}
+
+bool has_single_unique_chr(string s) {
+    int len = s.size();
+
+    for(int i = 1; i < len - 1; i++) {
+        if(s[i] != s[i - 1] && s[i] != s[i + 1]) return true;
+    }
+
+    return false;
+}
+
+bool has_single_separator(string s) {
+    int len = s.size();
+
+    for(int i = 0; i < len - 2; i++) {
+        if(s[i] == s[i + 2] && s[i] != s[i + 1]) return true;
+    }
+
+    return false;
+}
 
 int main() {
-        ios_base::sync_with_stdio(0);
-        cin.tie(NULL);
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-        int t;
-        cin >> t;
+    int t;
+    cin >> t;
 
-        while(t--) {
-                int n;
-                string s;
-                cin >> n >> s;
+    while(t--) {
+        int n;
+        cin >> n;
 
-                vii ranges, all_ranges;
+        string s;
+        cin >> s;
 
-                int l = 0;
-                for(int r = 0; r < n - 1; r++) {
-                        if(s[r] != s[r + 1]) {
-                                if(r - l != 0) ranges.push_back({l, r});
-                                all_ranges.push_back({l, r});
-                                l = r + 1;
-                        } 
-                }
+        int f_val = f(s);
 
-                if(n - 1 - l != 0) ranges.push_back({l, n - 1});
-                all_ranges.push_back({l, n - 1});
+        if(has_single_separator(s)) f_val -= 2;
+        else if(has_single_unique_chr(s)) f_val -= 1;
 
-                int n_ranges = ranges.size();
-                int best = 1e9;
-                for(int i = 0; i < n_ranges - 1; i++) {
-                        auto [a1, b1] = ranges[i];
-                        auto [a2, b2] = ranges[i + 1];
+        cout << f_val << '\n';
+    }
 
-                        int n_merged = b1 - a1 + b2 - a2 + 2;
-                        int ans = all_ranges.size();
-                }
-        }
-
-        return 0;
+    return 0;
 }
